@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logos/logo-colored-vertical.png';
+import { site } from '../data/site';
+
+const nav = [
+  { label: 'Αρχική', href: '#top' },
+  { label: 'Προϊόντα', href: '#proionta' },
+  { label: 'Εταιρεία', href: '#etaireia' },
+  { label: 'Επικοινωνία', href: '#epikoinonia' },
+];
+---
+<header id="site-header" class="fixed inset-x-0 top-0 z-50 transition-colors duration-300">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2 md:px-6">
+    <a href="#top" class="flex shrink-0 items-center" aria-label={`${site.shortName} – Αρχική`}>
+      <span class="block h-12 w-auto rounded-md bg-white/90 px-1.5 py-1 shadow-sm backdrop-blur md:h-14">
+        <Image src={logo} alt="Τέντες Κωνσταντινίδης" height={56} class="h-full w-auto" loading="eager" />
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-7 md:flex" aria-label="Κύριο μενού">
+      {nav.map((item) => (
+        <a href={item.href} class="nav-link text-sm font-medium text-white transition-colors hover:text-white/70">{item.label}</a>
+      ))}
+      <a href="#epikoinonia" class="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-accent/90">
+        Ζητήστε Προσφορά
+      </a>
+    </nav>
+
+    <button
+      id="menu-toggle"
+      type="button"
+      class="flex h-11 w-11 items-center justify-center rounded-md bg-white/90 text-ink shadow-sm md:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+      aria-label="Άνοιγμα μενού"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+
+  <nav id="mobile-nav" class="hidden border-t border-black/5 bg-white/95 px-4 py-4 backdrop-blur md:hidden" aria-label="Κινητό μενού">
+    <ul class="flex flex-col gap-1">
+      {nav.map((item) => (
+        <li><a href={item.href} class="block rounded-md px-3 py-3 text-base font-medium text-ink hover:bg-brand-soft">{item.label}</a></li>
+      ))}
+      <li class="pt-2">
+        <a href="#epikoinonia" class="block rounded-full bg-accent px-5 py-3 text-center font-semibold text-white">Ζητήστε Προσφορά</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    mobileNav?.classList.toggle('hidden', open);
+  });
+  mobileNav?.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => {
+      toggle?.setAttribute('aria-expanded', 'false');
+      mobileNav.classList.add('hidden');
+    }),
+  );
+  // Ελαφρύ φόντο στο header όταν κάνουμε scroll
+  const header = document.getElementById('site-header');
+  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 20);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
+
+<style>
+  #site-header .nav-link { text-shadow: 0 1px 6px rgba(0,0,0,.35); }
+  #site-header.is-scrolled .nav-link { color: var(--color-ink); text-shadow: none; }
+  #site-header.is-scrolled .nav-link:hover { color: var(--color-brand); }
+  #site-header.is-scrolled {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
+  }
+</style>

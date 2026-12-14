@@ -1,0 +1,32 @@
+---
+---
+<section id="exoikonomo" class="relative bg-paper py-24">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 md:grid-cols-2 md:px-6">
+    <div class="reveal">
+      <span class="inline-block rounded-full bg-brand-soft px-3 py-1 text-sm font-semibold text-brand">Πρόγραμμα Εξοικονομώ</span>
+      <h2 class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">Συστήματα σκίασης με χρηματοδότηση</h2>
+      <p class="mt-5 text-lg text-muted">
+        Συνεργαζόμαστε με το πρόγραμμα <strong class="text-ink">Εξοικονομώ</strong> και διαθέτουμε όλες τις απαραίτητες πιστοποιήσεις. Σας βοηθάμε να καταλάβετε αν ο χώρος σας μπορεί να ενταχθεί και σας συνοδεύουμε σε όλη τη διαδικασία.
+      </p>
+      <a href="#epikoinonia" class="mt-8 inline-flex rounded-full bg-brand px-6 py-3 font-semibold text-white transition hover:bg-brand-dark">Ρωτήστε μας για το Εξοικονομώ</a>
+    </div>
+
+    <div class="reveal grid grid-cols-2 gap-4" id="certs">
+      <div class="col-span-2 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5">
+        <p class="text-sm font-semibold uppercase tracking-wider text-muted">Πιστοποιήσεις</p>
+        <p class="mt-2 text-lg font-medium">Τα προϊόντα μας συνοδεύονται από τα απαραίτητα πιστοποιητικά.</p>
+      </div>
+      {[
+        { code: 'CE', title: 'Σήμανση CE', text: 'Σύμφωνα με τις ευρωπαϊκές απαιτήσεις.' },
+        { code: 'Πανί', title: 'Υφάσματα', text: 'Ανθεκτικά, με προστασία από UV και βροχή.' },
+        { code: 'Αλουμίνιο', title: 'Κατασκευές', text: 'Ελαφριές, ανθεκτικές και χωρίς σκουριά.' },
+      ].map((c) => (
+        <div class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-black/5 transition duration-300 hover:-translate-y-1 hover:shadow-md">
+          <p class="text-xl font-bold text-brand">{c.code}</p>
+          <p class="mt-1 font-semibold">{c.title}</p>
+          <p class="mt-1 text-sm text-muted">{c.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

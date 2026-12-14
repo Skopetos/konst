@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #2c4a6b;       /* μπλε, πιο ήπιο από το παλιό site */
+  --color-brand-dark: #1d3349;
+  --color-brand-soft: #e8eef5;
+  --color-accent: #c8102e;      /* κόκκινο από το λογότυπο */
+  --color-ink: #1b1f24;
+  --color-muted: #5b6573;
+  --color-paper: #f7f8fa;
+  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }

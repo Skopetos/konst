@@ -1,0 +1,54 @@
+---
+import { site } from '../data/site';
+---
+<section id="top" class="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-brand-dark text-white">
+  <!-- Placeholder για βίντεο drone: αντικαταστήστε με <video autoplay muted loop playsinline poster="..."> -->
+  <div class="absolute inset-0 -z-10 bg-gradient-to-br from-brand-dark via-brand to-[#0f2236]"></div>
+  <div class="absolute inset-0 -z-10 opacity-[0.07]" style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+  <div class="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 pb-20 pt-32 md:grid-cols-2 md:px-6 md:pt-24">
+    <div>
+      <p class="hero-kicker inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium ring-1 ring-white/15">
+        <span class="h-2 w-2 rounded-full bg-accent"></span> Από το {site.founded}
+      </p>
+      <h1 class="hero-title mt-6 text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
+        Σκιά που <span class="text-white/80">ταιριάζει</span> στον χώρο σας.
+      </h1>
+      <p class="hero-sub mt-6 max-w-xl text-lg text-white/75">
+        Τέντες, πέργκολες και ανεμοφράκτες για σπίτια, καταστήματα, ξενοδοχεία και εξωτερικούς χώρους. Σχεδιάζουμε και τοποθετούμε με δική μας παραγωγή.
+      </p>
+      <div class="hero-cta mt-10 flex flex-wrap gap-4">
+        <a href="#epikoinonia" class="rounded-full bg-accent px-7 py-3.5 font-semibold text-white shadow-lg shadow-black/20 transition hover:-translate-y-0.5 hover:bg-accent/90">
+          Ζητήστε μελέτη για τον χώρο σας
+        </a>
+        <a href={`tel:+30${site.phoneMobile.replace(/\s/g, '')}`} class="rounded-full border border-white/30 px-7 py-3.5 font-semibold transition hover:bg-white hover:text-brand-dark">
+          Καλέστε μας
+        </a>
+      </div>
+    </div>
+
+    <!-- Placeholder εικόνα: η τέντα "ανοίγει" με το scroll -->
+    <div class="relative mx-auto aspect-[4/3] w-full max-w-xl">
+      <div class="absolute inset-0 rounded-[2rem] bg-white/5 ring-1 ring-white/10 backdrop-blur-sm"></div>
+      <svg viewBox="0 0 400 300" class="absolute inset-0 h-full w-full p-8" aria-hidden="true">
+        <rect x="0" y="230" width="400" height="70" fill="#0f2236" opacity=".6"/>
+        <rect x="40" y="150" width="10" height="150" fill="#dfe7f0"/>
+        <rect x="350" y="150" width="10" height="150" fill="#dfe7f0"/>
+        <g id="awning" class="awning-group" style="transform-origin: 200px 60px; transform-box: view-box;">
+          <path d="M30 60 H370 L350 130 H50 Z" fill="#c8102e"/>
+          <path d="M30 60 H370 L355 110 H45 Z" fill="#fff" opacity=".12"/>
+          {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+            <path d={`M${50 + i * 46} 60 L${50 + i * 46 + 10} 60 L${50 + i * 46 + 12} 130 L${50 + i * 46 - 2} 130 Z`} fill="#fff" opacity=".9" />
+          ))}
+          <path d="M30 60 H370" stroke="#fff" stroke-width="4"/>
+        </g>
+        <circle cx="330" cy="40" r="22" fill="#f5c451" opacity=".7"/>
+      </svg>
+      <p class="absolute bottom-4 left-6 right-6 text-center text-xs text-white/60">Προσχέδιο: placeholder εικόνα μέχρι να έρθει το υλικό από τον πελάτη</p>
+    </div>
+  </div>
+
+  <a href="#proionta" aria-label="Μετάβαση στα προϊόντα" class="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/70">
+    <span class="flex h-10 w-6 justify-center rounded-full border-2 border-white/40 pt-2"><span class="scroll-dot h-2 w-1 rounded-full bg-white"></span></span>
+  </a>
+</section>

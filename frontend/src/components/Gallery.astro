@@ -1,0 +1,63 @@
+---
+const filters = [
+  { id: 'all', label: 'Όλα' },
+  { id: 'tentes', label: 'Τέντες' },
+  { id: 'pergolas', label: 'Πέργκολες' },
+  { id: 'anemofraktes', label: 'Ανεμοφράκτες' },
+];
+const items = [
+  { cat: 'tentes', title: 'Τέντα καφέ', place: 'Placeholder' },
+  { cat: 'pergolas', title: 'Πέργκολα κατοικίας', place: 'Placeholder' },
+  { cat: 'anemofraktes', title: 'Ανεμοφράκτης βεράντας', place: 'Placeholder' },
+  { cat: 'tentes', title: 'Τέντα καταστήματος', place: 'Placeholder' },
+  { cat: 'pergolas', title: 'Bioclimatic πέργκολα', place: 'Placeholder' },
+  { cat: 'tentes', title: 'Συρόμενη τέντα', place: 'Placeholder' },
+];
+---
+<section id="erga" class="bg-white py-24">
+  <div class="mx-auto max-w-6xl px-4 md:px-6">
+    <div class="reveal flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-wider text-accent">Έργα μας</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Δείτε τα έργα μας</h2>
+      </div>
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Φίλτρο έργων">
+        {filters.map((f, i) => (
+          <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-filter={f.id}
+            class="filter-btn rounded-full px-4 py-2 text-sm font-medium ring-1 ring-black/10 transition aria-selected:bg-brand aria-selected:text-white">
+            {f.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((it, i) => (
+        <li class="gallery-item reveal group relative aspect-[4/3] overflow-hidden rounded-2xl bg-gradient-to-br from-[#2c4a6b] to-[#1d3349] shadow-sm transition-[opacity,transform] duration-500" data-cat={it.cat} style={`transition-delay:${(i % 3) * 60}ms`}>
+          <div class="absolute inset-0 flex items-center justify-center opacity-20">
+            <svg width="120" height="120" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="2"><path d="M10 30 H90 L80 50 H20 Z"/><path d="M20 50 V90 M80 50 V90"/></svg>
+          </div>
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-5 text-white">
+            <p class="font-semibold">{it.title}</p>
+            <p class="text-xs text-white/70">{it.place}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const cards = document.querySelectorAll<HTMLElement>('.gallery-item');
+  buttons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      buttons.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+      cards.forEach((c) => {
+        const show = f === 'all' || c.dataset.cat === f;
+        c.classList.toggle('hidden', !show);
+      });
+    }),
+  );
+</script>

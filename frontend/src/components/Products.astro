@@ -1,0 +1,63 @@
+---
+import { site } from '../data/site';
+const products = [
+  { title: 'Τέντες', text: 'Σταθερές και συρόμενες τέντες για βεράντες, καφέ και καταστήματα.', href: '#proionta', tone: 'from-[#2c4a6b] to-[#1d3349]' },
+  { title: 'Πέργκολες', text: 'Bioclimatic και κλασικές πέργκολες για σκιά και άνεση όλο τον χρόνο.', href: '#proionta', tone: 'from-[#3c5f82] to-[#2c4a6b]' },
+  { title: 'Ανεμοφράκτες', text: 'Αντιανεμικά συστήματα που προστατεύουν τον χώρο σας από τον αέρα.', href: '#proionta', tone: 'from-[#1d3349] to-[#0f2236]' },
+];
+const values = [
+  { title: 'Ποιότητα', text: 'Υλικά που αντέχουν χρόνια.' },
+  { title: 'Αξιοπιστία', text: 'Τηρούμε τα ραντεβού και τις προθεσμίες.' },
+  { title: 'Αντοχή', text: 'Σχεδιασμένα για τον καιρό της Μακεδονίας.' },
+];
+const years = new Date().getFullYear() - site.founded;
+---
+<section id="proionta" class="scroll-mt-20 bg-paper py-24">
+  <div class="mx-auto max-w-6xl px-4 md:px-6">
+    <div class="reveal max-w-2xl">
+      <p class="text-sm font-semibold uppercase tracking-wider text-accent">Προϊόντα</p>
+      <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Ό,τι χρειάζεται ο χώρος σας</h2>
+    </div>
+
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      {products.map((p, i) => (
+        <a href={p.href} class="product-card reveal group relative overflow-hidden rounded-3xl p-8 text-white shadow-lg transition duration-500 hover:-translate-y-2" style={`transition-delay:${i * 80}ms`} data-tone={p.tone}>
+          <div class={`absolute inset-0 bg-gradient-to-br ${p.tone} transition-transform duration-700 group-hover:scale-105`}></div>
+          <div class="relative flex min-h-[260px] flex-col justify-between">
+            <span class="flex h-12 w-12 items-center justify-center rounded-full bg-white/15 text-lg font-bold">{i + 1}</span>
+            <div>
+              <h3 class="text-2xl font-semibold">{p.title}</h3>
+              <p class="mt-2 text-white/80">{p.text}</p>
+              <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold">Δείτε περισσότερα
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="transition-transform group-hover:translate-x-1"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section id="etaireia" class="scroll-mt-20 bg-white py-20">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 md:grid-cols-[1fr_auto] md:items-center md:px-6">
+    <div class="reveal grid gap-4 sm:grid-cols-3">
+      {values.map((v) => (
+        <div class="rounded-2xl bg-paper p-5 ring-1 ring-black/5">
+          <p class="font-semibold text-brand">{v.title}</p>
+          <p class="mt-1 text-sm text-muted">{v.text}</p>
+        </div>
+      ))}
+    </div>
+    <div class="reveal flex gap-8 md:gap-10">
+      <div>
+        <p class="counter text-4xl font-bold text-brand" data-to={years}>0</p>
+        <p class="text-sm text-muted">Χρόνια από το {site.founded}</p>
+      </div>
+      <div>
+        <p class="counter text-4xl font-bold text-brand" data-to={site.projectsCount}>0</p>
+        <p class="text-sm text-muted">Ολοκληρωμένα έργα</p>
+      </div>
+    </div>
+  </div>
+</section>
