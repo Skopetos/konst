@@ -42,16 +42,6 @@ function initHero() {
     .from('.hero-sub', { opacity: 0, y: 20, duration: 0.7 }, '-=0.5')
     .from('.hero-cta > *', { opacity: 0, y: 16, duration: 0.6, stagger: 0.1 }, '-=0.4');
 
-  // Η τέντα "ανοίγει" καθώς κάνουμε scroll.
-  gsap.fromTo(
-    '.awning-group',
-    { scaleY: 0.35 },
-    {
-      scaleY: 1,
-      ease: 'none',
-      scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: 0.6 },
-    },
-  );
   gsap.to('.scroll-dot', { y: 14, repeat: -1, yoyo: true, duration: 0.8, ease: 'power1.inOut' });
 }
 
