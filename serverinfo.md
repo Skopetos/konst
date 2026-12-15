@@ -13,7 +13,7 @@
 | IPv4 | `46.62.227.147` |
 | IPv6 | `2a01:4f9:c015:3e44::/64` |
 | OS | Ubuntu 24.04.5 LTS (ΟΧΙ upgrade στο 26.04 χωρίς snapshot πρώτα) |
-| Swap | Κανένα (0 B), εκκρεμεί να μπει 2 GB |
+| Swap | 2 GB, αρχείο `/swapfile`, μόνιμο μέσω `/etc/fstab` |
 
 ## Πρόσβαση
 - SSH: `ssh root@46.62.227.147` από WSL (κλειδί στο `~/.ssh/` του WSL)
@@ -31,7 +31,8 @@
 - Ο **nginx αφαιρέθηκε πλήρως** (purge). Μην τον ξαναβάλεις.
 - Config: `/etc/caddy/Caddyfile`
 - Admin API: `127.0.0.1:2019` (μόνο τοπικά)
-- Ακούει στη θύρα `80`
+- Ακούει στις θύρες `80` και `443`, με αυτόματο redirect HTTP → HTTPS
+- Χωρίς δικό μας domain: τα test sites χρησιμοποιούν **sslip.io** (`<όνομα>.46-62-227-147.sslip.io`). Το Caddy βγάζει αυτόματα Let's Encrypt για το καθένα. Η σκέτη IP δεν σερβίρει πια κανένα site.
 - Μετά από κάθε αλλαγή:
   ```bash
   caddy validate --config /etc/caddy/Caddyfile
@@ -42,7 +43,7 @@
 
 ### Τρέχον Caddyfile (δομή)
 ```
-:80 {
+konstantinidis.46-62-227-147.sslip.io {
     root * /var/www/test-konstantinidi
     file_server
     header X-Robots-Tag "noindex, nofollow"
@@ -56,9 +57,10 @@
 ## Sites
 | Site | Φάκελος | URL | Σημειώσεις |
 |---|---|---|---|
-| Test: Τέντες Κωνσταντινίδης | `/var/www/test-konstantinidi` (χωρίς «s» στο τέλος) | `http://46.62.227.147` | Astro static build, basic auth (`client`, `guest`), noindex. Χωρίς HTTPS (σκέτη IP). |
+| Test: Τέντες Κωνσταντινίδης | `/var/www/test-konstantinidi` (χωρίς «s» στο τέλος) | `https://konstantinidis.46-62-227-147.sslip.io` | Astro static build, basic auth (`client`, `guest`), noindex, HTTPS (Let's Encrypt). |
 
-- `/var/www/html`: default φάκελος, αχρησιμοποίητος
+- Νέο test site: νέος φάκελος `/var/www/test-<όνομα>` και νέο block `<όνομα>.46-62-227-147.sslip.io { ... }` στο Caddyfile
+- Το incopter (παλιό `/opt/incopter`, `/opt/incopter-backend`, χρήστης `incopter`) **σβήστηκε** από τον server στις 15/12/2026
 - Τα αρχεία του site έχουν owner uid `1000`, επειδή ανέβηκαν από το WSL. Δεν πειράζει, γιατί είναι readable (644/755).
 
 ## Deploy (Astro → server)
@@ -76,6 +78,7 @@ rsync -avz --delete dist/ root@46.62.227.147:/var/www/test-konstantinidi/
 
 ## Εκκρεμότητες
 - [ ] Hetzner Backups: Enable
-- [ ] Swap 2 GB
-- [ ] Subdomain για το test site (π.χ. `konstantinidis.test.<domain>`) για HTTPS
+- [x] Swap 2 GB
+- [x] HTTPS για το test site (μέσω sslip.io)
+- [ ] Δικό μας domain για πιο καθαρά test URLs (π.χ. `konstantinidis.<domain>.gr`)
 - [ ] Αν αναλάβουμε το tenteskonstantinidis.gr: domain από τη BitRoute (Papaki), μεταφορά email ΠΡΙΝ αλλάξουν τα DNS
