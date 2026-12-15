@@ -1,0 +1,19 @@
+[Unit]
+Description=Konstantinidis backend (API + admin panel)
+After=network.target
+
+[Service]
+User=konst
+Group=konst
+WorkingDirectory=/opt/konstantinidis
+EnvironmentFile=/etc/konst-backend.env
+ExecStart=/usr/local/bin/konst-backend
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/konstantinidis
+
+[Install]
+WantedBy=multi-user.target

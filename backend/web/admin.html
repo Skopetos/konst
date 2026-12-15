@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Φωτογραφίες έργων | Διαχείριση</title>
+  <style>
+    :root { --brand: #2c4a6b; --ink: #1b2430; --muted: #6b7785; --line: #d9dee5; --bg: #f5f7fa; --danger: #b3261e; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; background: var(--brand); color: #fff; }
+    header h1 { margin: 0; font-size: 1.1rem; font-weight: 600; }
+    main { max-width: 1000px; margin: 0 auto; padding: 20px; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-bottom: 20px; }
+    .card h2 { margin: 0 0 14px; font-size: 1.05rem; }
+    label { display: block; font-size: .9rem; font-weight: 500; margin-bottom: 6px; }
+    input[type=text], input[type=password], select { width: 100%; padding: 10px 12px; font: inherit; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+    input[type=file] { font: inherit; }
+    .row { display: grid; gap: 14px; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .row { grid-template-columns: 1fr 1fr; } }
+    .field { margin-bottom: 14px; }
+    button { font: inherit; border: 0; border-radius: 10px; padding: 10px 16px; cursor: pointer; background: var(--brand); color: #fff; }
+    button:disabled { opacity: .6; cursor: default; }
+    button.ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.5); }
+    button.danger { background: #fff; color: var(--danger); border: 1px solid var(--danger); padding: 6px 12px; font-size: .9rem; }
+    .msg { min-height: 1.4em; margin: 12px 0 0; font-size: .95rem; color: var(--muted); }
+    .msg.error { color: var(--danger); }
+    .hidden { display: none !important; }
+    .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); }
+    @media (min-width: 720px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+    .grid li { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+    .grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #e9edf2; display: block; }
+    .meta { padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .meta strong { font-size: .95rem; word-break: break-word; }
+    .meta span { font-size: .85rem; color: var(--muted); }
+    .meta button { align-self: flex-start; margin-top: auto; }
+    .empty { color: var(--muted); }
+    .login { max-width: 360px; margin: 60px auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Φωτογραφίες έργων</h1>
+    <button id="logout" class="ghost hidden" type="button">Έξοδος</button>
+  </header>
+
+  <main>
+    <!-- Σύνδεση -->
+    <section id="login-view" class="card login hidden" aria-labelledby="login-title">
+      <h2 id="login-title">Σύνδεση</h2>
+      <form id="login-form">
+        <div class="field">
+          <label for="username">Όνομα χρήστη</label>
+          <input id="username" name="username" type="text" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label for="password">Κωδικός</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required />
+        </div>
+        <button type="submit">Σύνδεση</button>
+        <p id="login-msg" class="msg" role="status"></p>
+      </form>
+    </section>
+
+    <!-- Panel -->
+    <section id="panel-view" class="hidden">
+      <div class="card">
+        <h2>Προσθήκη φωτογραφιών</h2>
+        <form id="upload-form">
+          <div class="field">
+            <label for="files">Επιλέξτε φωτογραφίες (JPG, PNG ή WebP, έως 20 MB η καθεμία)</label>
+            <input id="files" name="files" type="file" accept="image/jpeg,image/png,image/webp" multiple required />
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="category">Κατηγορία</label>
+              <select id="category" name="category" required>
+                <option value="tentes">Τέντες</option>
+                <option value="pergolas">Πέργκολες</option>
+                <option value="anemofraktes">Ανεμοφράκτες</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="title">Τίτλος (προαιρετικός)</label>
+              <input id="title" name="title" type="text" maxlength="120" placeholder="π.χ. Τέντα καφέ, Αριδαία" />
+            </div>
+          </div>
+          <button id="upload-btn" type="submit">Ανέβασμα</button>
+          <p id="upload-msg" class="msg" role="status"></p>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Φωτογραφίες στο site <span id="count" class="empty"></span></h2>
+        <ul id="list" class="grid"></ul>
+        <p id="empty" class="empty hidden">Δεν υπάρχουν ακόμη φωτογραφίες.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const CATEGORIES = { tentes: 'Τέντες', pergolas: 'Πέργκολες', anemofraktes: 'Ανεμοφράκτες' };
+    const MAX_BYTES = 20 * 1024 * 1024;
+    const ALLOWED = ['image/jpeg', 'image/png', 'image/webp'];
+
+    const $ = (sel) => document.querySelector(sel);
+    const loginView = $('#login-view');
+    const panelView = $('#panel-view');
+    const logoutBtn = $('#logout');
+
+    class AuthError extends Error {}
+
+    async function api(path, options = {}) {
+      const res = await fetch(path, { credentials: 'same-origin', ...options });
+      if (res.status === 204) return null;
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 401 && path !== '/api/admin/login') throw new AuthError(data.error);
+      if (!res.ok) throw new Error(data.error || 'Σφάλμα διακομιστή');
+      return data;
+    }
+
+    function setMsg(el, text, isError = false) {
+      el.textContent = text;
+      el.classList.toggle('error', isError);
+    }
+
+    function showLogin() {
+      panelView.classList.add('hidden');
+      logoutBtn.classList.add('hidden');
+      loginView.classList.remove('hidden');
+      $('#password').value = '';
+      $('#username').focus();
+    }
+
+    function showPanel() {
+      loginView.classList.add('hidden');
+      panelView.classList.remove('hidden');
+      logoutBtn.classList.remove('hidden');
+    }
+
+    // ---- Σύνδεση ----
+    $('#login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = $('#login-msg');
+      setMsg(msg, 'Έλεγχος…');
+      try {
+        await api('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: $('#username').value, password: $('#password').value }),
+        });
+        setMsg(msg, '');
+        showPanel();
+        await loadPhotos();
+      } catch (err) {
+        setMsg(msg, err.message, true);
+      }
+    });
+
+    logoutBtn.addEventListener('click', async () => {
+      await api('/api/admin/logout', { method: 'POST' }).catch(() => {});
+      showLogin();
+    });
+
+    // ---- Λίστα ----
+    async function loadPhotos() {
+      const photos = await api('/api/admin/photos');
+      const list = $('#list');
+      list.replaceChildren();
+      $('#count').textContent = `(${photos.length})`;
+      $('#empty').classList.toggle('hidden', photos.length > 0);
+
+      for (const p of photos) {
+        const li = document.createElement('li');
+
+        const img = document.createElement('img');
+        img.src = p.thumbUrl;
+        img.alt = p.title || CATEGORIES[p.category] || '';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+
+        const meta = document.createElement('div');
+        meta.className = 'meta';
+
+        const title = document.createElement('strong');
+        title.textContent = p.title || '(χωρίς τίτλο)';
+
+        const cat = document.createElement('span');
+        cat.textContent = CATEGORIES[p.category] || p.category;
+
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'danger';
+        del.textContent = 'Διαγραφή';
+        del.addEventListener('click', () => removePhoto(p.id, del));
+
+        meta.append(title, cat, del);
+        li.append(img, meta);
+        list.append(li);
+      }
+    }
+
+    async function removePhoto(id, btn) {
+      if (!confirm('Να διαγραφεί η φωτογραφία από το site;')) return;
+      btn.disabled = true;
+      try {
+        await api(`/api/admin/photos/${id}`, { method: 'DELETE' });
+        await loadPhotos();
+      } catch (err) {
+        btn.disabled = false;
+        alert(err.message);
+      }
+    }
+
+    // ---- Ανέβασμα ----
+    $('#upload-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = $('#files');
+      const msg = $('#upload-msg');
+      const btn = $('#upload-btn');
+      const files = [...input.files];
+      if (files.length === 0) return setMsg(msg, 'Επιλέξτε τουλάχιστον μία φωτογραφία.', true);
+
+      const bad = files.find((f) => !ALLOWED.includes(f.type) || f.size > MAX_BYTES);
+      if (bad) {
+        return setMsg(msg, `Το «${bad.name}» δεν είναι δεκτό (μόνο JPG, PNG, WebP έως 20 MB).`, true);
+      }
+
+      btn.disabled = true;
+      let done = 0;
+      let failed = 0;
+      try {
+        for (const file of files) {
+          setMsg(msg, `Ανεβαίνει ${done + failed + 1} από ${files.length}…`);
+          const fd = new FormData();
+          fd.append('file', file);
+          fd.append('category', $('#category').value);
+          fd.append('title', $('#title').value.trim());
+          try {
+            await api('/api/admin/photos', { method: 'POST', body: fd });
+            done++;
+          } catch (err) {
+            if (err instanceof AuthError) throw err;
+            failed++;
+            setMsg(msg, `Σφάλμα στο «${file.name}»: ${err.message}`, true);
+          }
+        }
+        if (failed === 0) setMsg(msg, `Ανέβηκαν ${done} φωτογραφίες.`);
+        input.value = '';
+        await loadPhotos();
+      } catch (err) {
+        if (err instanceof AuthError) showLogin();
+        else setMsg(msg, err.message, true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // ---- Εκκίνηση ----
+    (async () => {
+      try {
+        await api('/api/admin/me');
+        showPanel();
+        await loadPhotos();
+      } catch (err) {
+        showLogin();
+      }
+    })();
+  </script>
+</body>
+</html>

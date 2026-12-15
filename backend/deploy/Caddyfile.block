@@ -1,0 +1,23 @@
+# Αντικαθιστά το block του test site στο /etc/caddy/Caddyfile.
+# Το Caddy σερβίρει το στατικό site και προωθεί /api, /admin, /uploads στον Go server.
+konstantinidis.46-62-227-147.sslip.io {
+    basic_auth {
+        client <bcrypt hash>   # κράτα τα υπάρχοντα hashes
+        guest  <bcrypt hash>
+    }
+    header X-Robots-Tag "noindex, nofollow"
+
+    handle /api/* {
+        reverse_proxy 127.0.0.1:8081
+    }
+    handle /uploads/* {
+        reverse_proxy 127.0.0.1:8081
+    }
+    handle /admin* {
+        reverse_proxy 127.0.0.1:8081
+    }
+    handle {
+        root * /var/www/test-konstantinidi
+        file_server
+    }
+}

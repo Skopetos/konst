@@ -1,11 +1,13 @@
 ---
+// Τα έργα έρχονται από το API (/api/photos) κατά τη φόρτωση, άρα ενημερώνονται χωρίς rebuild.
+// Αν δεν υπάρχει API ή δεν υπάρχουν φωτογραφίες, μένουν τα placeholders παρακάτω.
 const filters = [
   { id: 'all', label: 'Όλα' },
   { id: 'tentes', label: 'Τέντες' },
   { id: 'pergolas', label: 'Πέργκολες' },
   { id: 'anemofraktes', label: 'Ανεμοφράκτες' },
 ];
-const items = [
+const placeholders = [
   { cat: 'tentes', title: 'Τέντα καφέ', place: 'Placeholder' },
   { cat: 'pergolas', title: 'Πέργκολα κατοικίας', place: 'Placeholder' },
   { cat: 'anemofraktes', title: 'Ανεμοφράκτης βεράντας', place: 'Placeholder' },
@@ -31,9 +33,9 @@ const items = [
       </div>
     </div>
 
-    <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {items.map((it, i) => (
-        <li class="gallery-item reveal group relative aspect-[4/3] overflow-hidden rounded-2xl bg-gradient-to-br from-[#2c4a6b] to-[#1d3349] shadow-sm transition-[opacity,transform] duration-500" data-cat={it.cat} style={`transition-delay:${(i % 3) * 60}ms`}>
+    <ul id="gallery-list" class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {placeholders.map((it) => (
+        <li class="gallery-item group relative aspect-[4/3] overflow-hidden rounded-2xl bg-gradient-to-br from-[#2c4a6b] to-[#1d3349] shadow-sm" data-cat={it.cat}>
           <div class="absolute inset-0 flex items-center justify-center opacity-20">
             <svg width="120" height="120" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="2"><path d="M10 30 H90 L80 50 H20 Z"/><path d="M20 50 V90 M80 50 V90"/></svg>
           </div>
@@ -48,16 +50,98 @@ const items = [
 </section>
 
 <script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  type Photo = { id: string; category: string; title: string; thumbUrl: string };
+
+  const labels: Record<string, string> = {
+    tentes: 'Τέντες',
+    pergolas: 'Πέργκολες',
+    anemofraktes: 'Ανεμοφράκτες',
+  };
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const list = document.getElementById('gallery-list') as HTMLUListElement;
   const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
-  const cards = document.querySelectorAll<HTMLElement>('.gallery-item');
+  let activeFilter = 'all';
+
+  function card(p: Photo): HTMLLIElement {
+    const li = document.createElement('li');
+    li.className =
+      'gallery-item group relative aspect-[4/3] overflow-hidden rounded-2xl bg-gradient-to-br from-[#2c4a6b] to-[#1d3349] shadow-sm';
+    li.dataset.cat = p.category;
+
+    const img = document.createElement('img');
+    img.src = p.thumbUrl;
+    img.alt = p.title || labels[p.category] || '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.className = 'absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105';
+
+    const caption = document.createElement('div');
+    caption.className = 'absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-5 text-white';
+    if (p.title) {
+      const t = document.createElement('p');
+      t.className = 'font-semibold';
+      t.textContent = p.title;
+      caption.append(t);
+    }
+    const c = document.createElement('p');
+    c.className = 'text-xs text-white/70';
+    c.textContent = labels[p.category] || '';
+    caption.append(c);
+
+    li.append(img, caption);
+    return li;
+  }
+
+  function applyFilter(f: string) {
+    list.querySelectorAll<HTMLElement>('.gallery-item').forEach((el) => {
+      el.classList.toggle('hidden', !(f === 'all' || el.dataset.cat === f));
+    });
+  }
+
+  function animateCards() {
+    if (reduce) return;
+    gsap.utils.toArray<HTMLElement>('#gallery-list .gallery-item').forEach((el, i) => {
+      gsap.fromTo(
+        el,
+        { opacity: 0, y: 24 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          delay: (i % 3) * 0.06,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+        },
+      );
+    });
+  }
+
+  async function init() {
+    try {
+      const res = await fetch('/api/photos', { headers: { Accept: 'application/json' } });
+      if (res.ok) {
+        const photos: Photo[] = await res.json();
+        if (photos.length > 0) list.replaceChildren(...photos.map(card));
+      }
+    } catch {
+      // Δεν υπάρχει API (π.χ. Astro dev server): μένουν τα placeholders.
+    }
+    applyFilter(activeFilter);
+    animateCards();
+  }
+
   buttons.forEach((btn) =>
     btn.addEventListener('click', () => {
-      const f = btn.dataset.filter;
+      activeFilter = btn.dataset.filter ?? 'all';
       buttons.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
-      cards.forEach((c) => {
-        const show = f === 'all' || c.dataset.cat === f;
-        c.classList.toggle('hidden', !show);
-      });
+      applyFilter(activeFilter);
     }),
   );
+
+  init();
 </script>
