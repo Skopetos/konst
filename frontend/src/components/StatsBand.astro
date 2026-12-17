@@ -3,10 +3,7 @@
 // Το φόντο είναι placeholder: αντικαταστήστε το .stats-bg-img με φωτογραφία έργου όταν υπάρχει.
 import { site } from '../data/site';
 const years = new Date().getFullYear() - site.founded;
-const stats = [
-  { to: years, label: `Χρόνια από το ${site.founded}` },
-  { to: site.projectsCount, label: 'Ολοκληρωμένα έργα' },
-];
+const stats = [{ to: years, label: `Χρόνια από το ${site.founded}` }];
 ---
 <section class="relative isolate overflow-hidden bg-brand py-24 text-white">
   <!-- Φόντο με parallax: το data-parallax μετακινείται αργά καθώς κάνεις scroll -->
