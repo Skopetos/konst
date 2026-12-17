@@ -1,0 +1,26 @@
+---
+// Ζώνη με στατιστικά πάνω σε φόντο με parallax (όπως η αντίστοιχη ενότητα του lamda.com.gr).
+// Το φόντο είναι placeholder: αντικαταστήστε το .stats-bg-img με φωτογραφία έργου όταν υπάρχει.
+import { site } from '../data/site';
+const years = new Date().getFullYear() - site.founded;
+const stats = [
+  { to: years, label: `Χρόνια από το ${site.founded}` },
+  { to: site.projectsCount, label: 'Ολοκληρωμένα έργα' },
+];
+---
+<section class="relative isolate overflow-hidden bg-brand py-24 text-white">
+  <!-- Φόντο με parallax: το data-parallax μετακινείται αργά καθώς κάνεις scroll -->
+  <div class="stats-bg-img absolute inset-x-0 -top-[15%] -bottom-[15%] -z-10 bg-brand-dark" data-parallax>
+    <div class="absolute inset-0 opacity-[0.08]" style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 28px 28px;"></div>
+  </div>
+  <div class="absolute inset-0 -z-10 bg-gradient-to-b from-black/10 to-black/30"></div>
+
+  <div class="mx-auto flex max-w-6xl flex-wrap justify-center gap-16 px-4 text-center md:px-6">
+    {stats.map((s) => (
+      <div class="reveal">
+        <p class="counter text-5xl font-bold sm:text-6xl" data-to={s.to}>0</p>
+        <p class="mt-2 text-sm uppercase tracking-wider text-white/80">{s.label}</p>
+      </div>
+    ))}
+  </div>
+</section>

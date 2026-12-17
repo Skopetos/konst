@@ -45,6 +45,21 @@ function initHero() {
   gsap.to('.scroll-dot', { y: 14, repeat: -1, yoyo: true, duration: 0.8, ease: 'power1.inOut' });
 }
 
+// Parallax: το φόντο κινείται πιο αργά από το περιεχόμενο (scrub = δεμένο με το scroll).
+function initParallax() {
+  gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach((el) => {
+    gsap.fromTo(
+      el,
+      { yPercent: -8 },
+      {
+        yPercent: 8,
+        ease: 'none',
+        scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true },
+      },
+    );
+  });
+}
+
 function initCounters() {
   gsap.utils.toArray<HTMLElement>('.counter').forEach((el) => {
     const target = Number(el.dataset.to ?? 0);
@@ -65,6 +80,7 @@ if (!reduce) {
   initSmoothScroll();
   initHero();
   initReveal();
+  initParallax();
   initCounters();
 } else {
   // Χωρίς κίνηση: όλα ορατά, χωρίς animations.

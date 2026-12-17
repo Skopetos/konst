@@ -1,5 +1,4 @@
 ---
-import { site } from '../data/site';
 const products = [
   { title: 'Τέντες', text: 'Σταθερές και συρόμενες τέντες για βεράντες, καφέ και καταστήματα.', href: '#proionta', tone: 'from-[#3a3f46] to-[#24272c]' },
   { title: 'Πέργκολες', text: 'Bioclimatic και κλασικές πέργκολες για σκιά και άνεση όλο τον χρόνο.', href: '#proionta', tone: 'from-[#4a4f57] to-[#2e3238]' },
@@ -10,7 +9,6 @@ const values = [
   { title: 'Αξιοπιστία', text: 'Τηρούμε τα ραντεβού και τις προθεσμίες.' },
   { title: 'Αντοχή', text: 'Σχεδιασμένα για τον καιρό της Μακεδονίας.' },
 ];
-const years = new Date().getFullYear() - site.founded;
 ---
 <section id="proionta" class="scroll-mt-20 bg-paper py-24">
   <div class="mx-auto max-w-6xl px-4 md:px-6">
@@ -40,8 +38,8 @@ const years = new Date().getFullYear() - site.founded;
 </section>
 
 <section id="etaireia" class="scroll-mt-20 bg-white py-20">
-  <div class="mx-auto grid max-w-6xl gap-10 px-4 md:grid-cols-[1fr_auto] md:items-center md:px-6">
-    <ul class="reveal flex flex-wrap gap-x-6 gap-y-2 self-start border-t border-black/10 pt-4">
+  <div class="mx-auto max-w-6xl px-4 md:px-6">
+    <ul class="reveal flex flex-wrap gap-x-6 gap-y-2 border-t border-black/10 pt-4">
       {values.map((v) => (
         <li class="flex items-baseline gap-2 text-sm">
           <span class="font-semibold text-brand">{v.title}</span>
@@ -49,15 +47,5 @@ const years = new Date().getFullYear() - site.founded;
         </li>
       ))}
     </ul>
-    <div class="reveal flex gap-8 md:gap-10">
-      <div>
-        <p class="counter text-4xl font-bold text-brand" data-to={years}>0</p>
-        <p class="text-sm text-muted">Χρόνια από το {site.founded}</p>
-      </div>
-      <div>
-        <p class="counter text-4xl font-bold text-brand" data-to={site.projectsCount}>0</p>
-        <p class="text-sm text-muted">Ολοκληρωμένα έργα</p>
-      </div>
-    </div>
   </div>
 </section>

@@ -2,16 +2,44 @@
 import { site } from '../data/site';
 import { Image } from 'astro:assets';
 import heroPoster from '../assets/photos/hero/hero-poster.jpg';
+
+// Όλα τα αρχεία του φακέλου src/assets/hero/ (φωτογραφίες και βίντεο), με αλφαβητική σειρά.
+const heroFiles = import.meta.glob<string>('../assets/hero/*.{jpg,jpeg,png,webp,mp4,webm}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+const fromFolder = Object.keys(heroFiles)
+  .sort()
+  .map((path) => ({
+    src: heroFiles[path],
+    type: /\.(mp4|webm)$/i.test(path) ? ('video' as const) : ('image' as const),
+  }));
+// Αν ο φάκελος είναι άδειος, δείχνουμε την προεπιλεγμένη εικόνα.
+const slides = fromFolder.length ? fromFolder : [{ src: heroPoster.src, type: 'image' as const }];
+const single = slides.length === 1;
 ---
 <section id="top" class="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-brand text-white">
-  <!-- Placeholder για βίντεο drone: αντικαταστήστε με <video autoplay muted loop playsinline poster="..."> -->
-  <div class="absolute inset-0 -z-10 bg-brand"></div>
+  <!-- Εναλλαγή φωτογραφιών και βίντεο από το src/assets/hero/ (βλ. README εκεί) σε όλο το φόντο. Χωρίς ήχο. -->
+  <div class="absolute inset-0 -z-20" role="img" aria-label="Έργα μας: τέντες, πέργκολες και ανεμοφράκτες">
+    {slides.map((s, i) => (
+      <div class={`hero-slide absolute inset-0 transition-opacity duration-1000 ${i === 0 ? 'opacity-100' : 'opacity-0'}`}>
+        {s.type === 'video' ? (
+          <video class="h-full w-full object-cover" src={s.src} muted playsinline preload="metadata" loop={single}></video>
+        ) : (
+          <img class="h-full w-full object-cover" src={s.src} alt="" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+        )}
+      </div>
+    ))}
+  </div>
+  <!-- Σκούρωμα για να διαβάζεται το κείμενο: πιο έντονο αριστερά, όπου είναι το κείμενο -->
+  <div class="absolute inset-0 -z-10 bg-gradient-to-r from-brand/65 via-brand/20 to-transparent md:from-brand/55 md:via-brand/10"></div>
   <div class="absolute inset-0 -z-10 opacity-[0.07]" style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 24px 24px;"></div>
 
-  <div class="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 pb-20 pt-32 md:grid-cols-2 md:px-6 md:pt-24">
+  <div class="relative mx-auto w-full max-w-6xl px-4 pb-20 pt-32 md:px-6 md:pt-24">
     <div>
       <p class="hero-kicker inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium ring-1 ring-white/15">
-        <span class="h-2 w-2 rounded-full bg-accent"></span> Από το {site.founded}
+        <span class="h-2 w-2 rounded-full bg-white"></span> Από το {site.founded}
       </p>
       <h1 class="hero-title mt-6 text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
         Σκιά που <span class="text-white/80">ταιριάζει</span> στον χώρο σας.
@@ -20,7 +48,7 @@ import heroPoster from '../assets/photos/hero/hero-poster.jpg';
         Τέντες, πέργκολες και ανεμοφράκτες για σπίτια, καταστήματα, ξενοδοχεία και εξωτερικούς χώρους. Σχεδιάζουμε και τοποθετούμε με δική μας παραγωγή.
       </p>
       <div class="hero-cta mt-10 flex flex-wrap gap-4">
-        <a href="#epikoinonia" class="rounded-full bg-accent px-7 py-3.5 font-semibold text-white shadow-lg shadow-black/20 transition hover:-translate-y-0.5 hover:bg-accent/90">
+        <a href="#epikoinonia" class="rounded-full bg-white px-7 py-3.5 font-semibold text-brand shadow-lg shadow-black/20 transition hover:-translate-y-0.5 hover:bg-white/90">
           Ζητήστε μελέτη για τον χώρο σας
         </a>
         <a href={`tel:+30${site.phoneMobile.replace(/\s/g, '')}`} class="rounded-full border border-white/30 px-7 py-3.5 font-semibold transition hover:bg-white hover:text-brand-dark">
@@ -29,24 +57,52 @@ import heroPoster from '../assets/photos/hero/hero-poster.jpg';
       </div>
     </div>
 
-    <!-- Βίντεο drone (placeholder). Αντικαταστήστε το src/poster όταν έρθουν τα πλάνα. Χωρίς ήχο, σε loop. -->
-    <div class="relative mx-auto aspect-[4/3] w-full max-w-xl overflow-hidden rounded-[2rem] ring-1 ring-white/10 shadow-2xl">
-      <video
-        class="hero-video absolute inset-0 h-full w-full object-cover"
-        src="/media/hero-placeholder.mp4"
-        poster={heroPoster.src}
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="metadata"
-        aria-label="Πλάνα από drone: τέντες και πέργκολες σε εξωτερικούς χώρους"
-      ></video>
-      <p class="absolute bottom-3 left-4 right-4 text-center text-xs text-white/70">Προσχέδιο: placeholder βίντεο μέχρι να έρθουν τα πλάνα drone</p>
-    </div>
   </div>
 
   <a href="#proionta" aria-label="Μετάβαση στα προϊόντα" class="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/70">
     <span class="flex h-10 w-6 justify-center rounded-full border-2 border-white/40 pt-2"><span class="scroll-dot h-2 w-1 rounded-full bg-white"></span></span>
   </a>
 </section>
+
+<script>
+  // Εναλλαγή: κάθε φωτογραφία περιμένει 5 δευτερόλεπτα. Κάθε βίντεο παίζει μέχρι το τέλος του.
+  const slides = Array.from(document.querySelectorAll<HTMLElement>('.hero-slide'));
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const HOLD_MS = 5000;
+  let current = 0;
+  let timer: number | undefined;
+
+  function next() {
+    current = (current + 1) % slides.length;
+    show(current);
+  }
+
+  function show(i: number) {
+    clearTimeout(timer);
+    slides.forEach((slide, idx) => {
+      const active = idx === i;
+      slide.classList.toggle('opacity-100', active);
+      slide.classList.toggle('opacity-0', !active);
+      const video = slide.querySelector<HTMLVideoElement>('video');
+      if (video) {
+        if (active && !reduce) {
+          video.currentTime = 0;
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      }
+    });
+
+    // Με μία μόνο φωτογραφία ή με μειωμένη κίνηση δεν αλλάζουμε.
+    if (reduce || slides.length < 2) return;
+    const video = slides[i].querySelector<HTMLVideoElement>('video');
+    if (video) {
+      video.onended = next;
+    } else {
+      timer = window.setTimeout(next, HOLD_MS);
+    }
+  }
+
+  if (slides.length) show(0);
+</script>
