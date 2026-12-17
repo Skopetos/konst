@@ -83,7 +83,7 @@ ADMIN_PASSWORD_HASH=<το hash>
 COOKIE_SECURE=true
 ```
 
-Στο Caddy: αντικαταστήστε το block του site με το `deploy/Caddyfile.block` (κρατήστε τα υπάρχοντα `basic_auth` hashes). Μετά:
+Στο Caddy: αντικαταστήστε το block του site με το `deploy/Caddyfile.block` (το block δεν έχει πια `basic_auth`, ώστε το site να ανοίγει χωρίς κωδικό· το admin έχει δικό του login). Μετά:
 ```bash
 caddy validate --config /etc/caddy/Caddyfile
 systemctl reload caddy
