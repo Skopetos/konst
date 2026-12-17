@@ -4,7 +4,7 @@ export const site = {
   shortName: 'Τέντες Κωνσταντινίδης',
   url: 'https://tenteskonstantinidis.gr',
   founded: 1981,
-  phoneFixed: '2382 000000', // TODO: σταθερό από το παλιό site (επιβεβαίωση)
+  phoneFixed: '2384022460',
   phoneMobile: '6945 544593',
   email: 'info@example.gr', // TODO: νέο email (εκκρεμεί)
   address: '1ο χλμ. Αριδαίας–Λουτρών',
