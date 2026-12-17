@@ -35,7 +35,7 @@ const placeholders = [
 
     <ul id="gallery-list" class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {placeholders.map((it) => (
-        <li class="gallery-item group relative aspect-[4/3] overflow-hidden rounded-2xl bg-gradient-to-br from-[#2c4a6b] to-[#1d3349] shadow-sm" data-cat={it.cat}>
+        <li class="gallery-item group relative aspect-[4/3] overflow-hidden rounded-2xl bg-gradient-to-br from-[#3a3f46] to-[#24272c] shadow-sm" data-cat={it.cat}>
           <div class="absolute inset-0 flex items-center justify-center opacity-20">
             <svg width="120" height="120" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="2"><path d="M10 30 H90 L80 50 H20 Z"/><path d="M20 50 V90 M80 50 V90"/></svg>
           </div>
@@ -70,7 +70,7 @@ const placeholders = [
   function card(p: Photo): HTMLLIElement {
     const li = document.createElement('li');
     li.className =
-      'gallery-item group relative aspect-[4/3] overflow-hidden rounded-2xl bg-gradient-to-br from-[#2c4a6b] to-[#1d3349] shadow-sm';
+      'gallery-item group relative aspect-[4/3] overflow-hidden rounded-2xl bg-gradient-to-br from-[#3a3f46] to-[#24272c] shadow-sm';
     li.dataset.cat = p.category;
 
     const img = document.createElement('img');

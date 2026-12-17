@@ -1,9 +1,9 @@
 ---
 import { site } from '../data/site';
 const products = [
-  { title: 'Τέντες', text: 'Σταθερές και συρόμενες τέντες για βεράντες, καφέ και καταστήματα.', href: '#proionta', tone: 'from-[#2c4a6b] to-[#1d3349]' },
-  { title: 'Πέργκολες', text: 'Bioclimatic και κλασικές πέργκολες για σκιά και άνεση όλο τον χρόνο.', href: '#proionta', tone: 'from-[#3c5f82] to-[#2c4a6b]' },
-  { title: 'Ανεμοφράκτες', text: 'Αντιανεμικά συστήματα που προστατεύουν τον χώρο σας από τον αέρα.', href: '#proionta', tone: 'from-[#1d3349] to-[#0f2236]' },
+  { title: 'Τέντες', text: 'Σταθερές και συρόμενες τέντες για βεράντες, καφέ και καταστήματα.', href: '#proionta', tone: 'from-[#3a3f46] to-[#24272c]' },
+  { title: 'Πέργκολες', text: 'Bioclimatic και κλασικές πέργκολες για σκιά και άνεση όλο τον χρόνο.', href: '#proionta', tone: 'from-[#4a4f57] to-[#2e3238]' },
+  { title: 'Ανεμοφράκτες', text: 'Αντιανεμικά συστήματα που προστατεύουν τον χώρο σας από τον αέρα.', href: '#proionta', tone: 'from-[#2a2d32] to-[#16181b]' },
 ];
 const values = [
   { title: 'Ποιότητα', text: 'Υλικά που αντέχουν χρόνια.' },
@@ -41,14 +41,14 @@ const years = new Date().getFullYear() - site.founded;
 
 <section id="etaireia" class="scroll-mt-20 bg-white py-20">
   <div class="mx-auto grid max-w-6xl gap-10 px-4 md:grid-cols-[1fr_auto] md:items-center md:px-6">
-    <div class="reveal grid gap-4 sm:grid-cols-3">
+    <ul class="reveal flex flex-wrap gap-x-6 gap-y-2 self-start border-t border-black/10 pt-4">
       {values.map((v) => (
-        <div class="rounded-2xl bg-paper p-5 ring-1 ring-black/5">
-          <p class="font-semibold text-brand">{v.title}</p>
-          <p class="mt-1 text-sm text-muted">{v.text}</p>
-        </div>
+        <li class="flex items-baseline gap-2 text-sm">
+          <span class="font-semibold text-brand">{v.title}</span>
+          <span class="text-muted">{v.text}</span>
+        </li>
       ))}
-    </div>
+    </ul>
     <div class="reveal flex gap-8 md:gap-10">
       <div>
         <p class="counter text-4xl font-bold text-brand" data-to={years}>0</p>

@@ -1,10 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #2c4a6b;       /* μπλε, πιο ήπιο από το παλιό site */
-  --color-brand-dark: #1d3349;
-  --color-brand-soft: #e8eef5;
-  --color-accent: #c8102e;      /* κόκκινο από το λογότυπο */
+  /* Κόκκινο brand (επίσημο χρώμα πελάτη): μόνο accent, όχι μεγάλα φόντα */
+  --color-brand: #c82d2f;       /* CTA, τονισμοί, εικονίδια */
+  --color-brand-dark: #a82426;  /* hover/active */
+  --color-brand-soft: #fbeaea;  /* ανοιχτό φόντο για badges */
+  --color-accent: #c82d2f;      /* ίδιο με το brand (κουμπιά CTA) */
+  /* Ουδέτερη βάση: ανθρακί για σκούρες ενότητες, ζεστό γκρι για ανοιχτές */
+  --color-anthracite: #1f2226;
+  --color-warm: #efece7;
   --color-ink: #1b1f24;
   --color-muted: #5b6573;
   --color-paper: #f7f8fa;

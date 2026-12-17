@@ -3,11 +3,11 @@ import { Image } from 'astro:assets';
 import before from '../assets/photos/before-after/before.png';
 import after from '../assets/photos/before-after/after.png';
 ---
-<section class="bg-brand-soft py-24">
+<section class="bg-brand py-24">
   <div class="mx-auto max-w-5xl px-4 md:px-6">
     <div class="reveal text-center">
-      <p class="text-sm font-semibold uppercase tracking-wider text-accent">Πριν και μετά</p>
-      <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Σύρετε και δείτε τη διαφορά</h2>
+      <p class="text-sm font-semibold uppercase tracking-wider text-white/80">Πριν και μετά</p>
+      <h2 class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">Σύρετε και δείτε τη διαφορά</h2>
     </div>
 
     <div class="reveal ba mt-12 relative aspect-[16/10] select-none overflow-hidden rounded-3xl shadow-xl ring-1 ring-black/5" id="ba">
@@ -24,7 +24,7 @@ import after from '../assets/photos/before-after/after.png';
       </div>
       <input id="ba-range" type="range" min="0" max="100" value="50" class="absolute inset-0 h-full w-full cursor-ew-resize opacity-0" aria-label="Σύγκριση πριν και μετά" />
     </div>
-    <p class="mt-4 text-center text-xs text-muted">Placeholder εικόνες μέχρι να έρθουν φωτογραφίες έργων.</p>
+    <p class="mt-4 text-center text-xs text-white/75">Placeholder εικόνες μέχρι να έρθουν φωτογραφίες έργων.</p>
   </div>
 </section>
 
