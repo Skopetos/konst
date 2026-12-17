@@ -36,13 +36,45 @@ function initReveal() {
 }
 
 function initHero() {
-  const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-  tl.from('.hero-kicker', { opacity: 0, y: 16, duration: 0.6 })
-    .from('.hero-title', { opacity: 0, y: 30, duration: 0.9 }, '-=0.3')
-    .from('.hero-sub', { opacity: 0, y: 20, duration: 0.7 }, '-=0.5')
-    .from('.hero-cta > *', { opacity: 0, y: 16, duration: 0.6, stagger: 0.1 }, '-=0.4');
+  // Η είσοδος του κειμένου γίνεται με CSS (βλ. global.css), ώστε να φαίνεται ακόμα κι αν η JS καθυστερήσει.
+  // Εδώ μόνο χωρίζουμε τον τίτλο σε λέξεις-μάσκες.
+  maskWords(document.querySelector<HTMLElement>('.hero-title'));
 
   gsap.to('.scroll-dot', { y: 14, repeat: -1, yoyo: true, duration: 0.8, ease: 'power1.inOut' });
+
+}
+
+// Τυλίγει κάθε λέξη σε «μάσκα» (κρυφή λωρίδα) ώστε να μπορεί να ανέβει μέσα της.
+// Επιστρέφει τα εσωτερικά στοιχεία των λέξεων για να τα animate-άρουμε.
+function maskWords(el: HTMLElement | null): HTMLElement[] {
+  if (!el) return [];
+  const inners: HTMLElement[] = [];
+  const walk = (node: ChildNode) => {
+    if (node.nodeType === Node.TEXT_NODE) {
+      const frag = document.createDocumentFragment();
+      (node.textContent ?? '').split(/(\s+)/).forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) {
+          frag.append(part);
+          return;
+        }
+        const mask = document.createElement('span');
+        mask.className = 'split-mask';
+        const inner = document.createElement('span');
+        inner.className = 'split-inner';
+        inner.style.setProperty('--i', String(inners.length));
+        inner.textContent = part;
+        mask.append(inner);
+        frag.append(mask);
+        inners.push(inner);
+      });
+      node.replaceWith(frag);
+    } else if (node instanceof HTMLElement) {
+      Array.from(node.childNodes).forEach(walk);
+    }
+  };
+  Array.from(el.childNodes).forEach(walk);
+  return inners;
 }
 
 // Parallax: το φόντο κινείται πιο αργά από το περιεχόμενο (scrub = δεμένο με το scroll).
