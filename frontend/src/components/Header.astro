@@ -3,16 +3,19 @@ import { Image } from 'astro:assets';
 import logo from '../assets/logos/logo-colored-vertical.png';
 import { site } from '../data/site';
 
+// Οι άγκυρες (#...) υπάρχουν μόνο στην αρχική· από άλλες σελίδες πάμε πίσω στην «/».
+const home = Astro.url.pathname === '/' ? '' : '/';
 const nav = [
-  { label: 'Αρχική', href: '#top' },
-  { label: 'Προϊόντα', href: '#proionta' },
-  { label: 'Εταιρεία', href: '#etaireia' },
-  { label: 'Επικοινωνία', href: '#epikoinonia' },
+  { label: 'Αρχική', href: `${home}#top` },
+  { label: 'Προϊόντα', href: `${home}#proionta` },
+  { label: 'Εταιρεία', href: `${home}#etaireia` },
+  { label: 'Επικοινωνία', href: `${home}#epikoinonia` },
 ];
+const colorsHref = '/chromatologio';
 ---
 <header id="site-header" class="fixed inset-x-0 top-0 z-50 transition-colors duration-300">
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2 md:px-6">
-    <a href="#top" class="flex shrink-0 items-center" aria-label={`${site.shortName} – Αρχική`}>
+    <a href={`${home}#top`} class="flex shrink-0 items-center" aria-label={`${site.shortName} – Αρχική`}>
       <span class="block h-20 w-auto md:h-24">
         <Image src={logo} alt="Τέντες Κωνσταντινίδης" height={96} class="h-full w-auto" loading="eager" />
       </span>
@@ -22,8 +25,8 @@ const nav = [
       {nav.map((item) => (
         <a href={item.href} class="nav-link text-sm font-medium text-white transition-colors hover:text-white/70">{item.label}</a>
       ))}
-      <a href="#epikoinonia" class="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-accent/90">
-        Ζητήστε Προσφορά
+      <a href={colorsHref} class="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-accent/90">
+        Χρωματολόγιο
       </a>
     </nav>
 
@@ -45,7 +48,7 @@ const nav = [
         <li><a href={item.href} class="block rounded-md px-3 py-3 text-base font-medium text-ink hover:bg-brand-soft">{item.label}</a></li>
       ))}
       <li class="pt-2">
-        <a href="#epikoinonia" class="block rounded-full bg-accent px-5 py-3 text-center font-semibold text-white">Ζητήστε Προσφορά</a>
+        <a href={colorsHref} class="block rounded-full bg-accent px-5 py-3 text-center font-semibold text-white">Χρωματολόγιο</a>
       </li>
     </ul>
   </nav>

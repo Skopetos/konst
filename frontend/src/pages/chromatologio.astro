@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+// Δείγματα πανιών. Όταν έρθουν οι φωτογραφίες, βάλε εδώ τα ονόματα/κατηγορίες
+// και (αργότερα) το `image` με import από src/assets/chromatologio/.
+const samples = Array.from({ length: 12 }, (_, i) => ({
+  id: i + 1,
+  name: `Δείγμα ${i + 1}`,
+}));
+---
+<Base
+  title="Χρωματολόγιο πανιών | Τέντες Κωνσταντινίδης Αριδαία"
+  description="Δείγματα πανιών για τέντες, πέργκολες και ανεμοφράκτες. Δείτε τα χρώματα και ζητήστε προσφορά για τον χώρο σας."
+>
+  <Header />
+  <main>
+    <section class="bg-anthracite pb-16 pt-36 text-white md:pt-44">
+      <div class="mx-auto max-w-6xl px-4 md:px-6">
+        <p class="text-sm font-semibold uppercase tracking-widest text-brand">Υλικά</p>
+        <h1 class="mt-3 text-4xl font-semibold md:text-5xl">Χρωματολόγιο πανιών</h1>
+        <p class="mt-4 max-w-2xl text-white/70">
+          Δείτε τα δείγματα των πανιών μας. Τα χρώματα στην οθόνη μπορεί να διαφέρουν λίγο από το πραγματικό υλικό,
+          γι' αυτό σας προτείνουμε να περάσετε από το κατάστημα για να δείτε τα δείγματα από κοντά.
+        </p>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-6xl px-4 py-16 md:px-6">
+      <ul class="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-4">
+        {samples.map((s) => (
+          <li class="reveal group overflow-hidden rounded-2xl bg-warm ring-1 ring-black/5">
+            <div class="flex aspect-square items-center justify-center bg-[repeating-linear-gradient(45deg,#efece7_0_10px,#e4e0d8_10px_20px)] text-sm text-muted">
+              <!-- Εδώ μπαίνει η φωτογραφία του δείγματος -->
+              Φωτογραφία δείγματος
+            </div>
+            <p class="px-4 py-3 text-sm font-medium text-ink">{s.name}</p>
+          </li>
+        ))}
+      </ul>
+
+      <div class="mt-16 flex flex-col items-start gap-4 rounded-2xl bg-white p-8 ring-1 ring-black/5 md:flex-row md:items-center md:justify-between">
+        <div>
+          <h2 class="text-2xl font-semibold">Βρήκατε το χρώμα σας;</h2>
+          <p class="mt-2 text-muted">Ζητήστε μελέτη για τον χώρο σας, χωρίς δέσμευση.</p>
+        </div>
+        <a href="/#epikoinonia" class="rounded-full bg-brand px-6 py-3 font-semibold text-white transition hover:bg-brand-dark">Ζητήστε Προσφορά</a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
