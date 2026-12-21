@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { categories } from '../../data/categories';
+
+export function getStaticPaths() {
+  return categories.map((c) => ({ params: { slug: c.slug }, props: { category: c } }));
+}
+
+const { category: c } = Astro.props;
+---
+<Base title={`${c.title} | Τέντες Κωνσταντινίδης Αριδαία`} description={c.intro}>
+  <Header />
+  <main>
+    <section class="bg-gradient-to-br from-[#4a4f57] to-[#2e3238] pb-20 pt-36 text-white md:pt-44">
+      <div class="mx-auto max-w-6xl px-4 md:px-6">
+        <a href="/#proionta" class="text-sm text-white/70 hover:text-white">← Όλα τα προϊόντα</a>
+        <p class="mt-6 text-sm font-semibold uppercase tracking-widest text-brand">Προϊόντα</p>
+        <h1 class="mt-3 text-4xl font-semibold md:text-5xl">{c.title}</h1>
+        <p class="mt-4 max-w-2xl text-lg text-white/80">{c.intro}</p>
+      </div>
+    </section>
+
+    <section class="mx-auto grid max-w-6xl gap-12 px-4 py-16 md:grid-cols-[1.4fr_1fr] md:px-6">
+      <div class="space-y-5 text-lg leading-relaxed text-ink">
+        {c.body.map((p) => <p>{p}</p>)}
+      </div>
+      <aside class="rounded-2xl bg-white p-8 ring-1 ring-black/5">
+        <h2 class="text-xl font-semibold">Ιδανικό για</h2>
+        <ul class="mt-4 space-y-3">
+          {c.uses.map((u) => (
+            <li class="flex items-start gap-3"><span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand"></span>{u}</li>
+          ))}
+        </ul>
+      </aside>
+    </section>
+
+    <section class="mx-auto max-w-6xl px-4 pb-16 md:px-6">
+      <div class="flex flex-col items-start gap-4 rounded-2xl bg-anthracite p-8 text-white md:flex-row md:items-center md:justify-between">
+        <div>
+          <h2 class="text-2xl font-semibold">Θέλετε {c.title.toLowerCase()} για τον χώρο σας;</h2>
+          <p class="mt-2 text-white/70">Ζητήστε μελέτη, χωρίς δέσμευση.</p>
+        </div>
+        <a href="/#epikoinonia" class="rounded-full bg-brand px-6 py-3 font-semibold text-white transition hover:bg-brand-dark">Ζητήστε Προσφορά</a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
