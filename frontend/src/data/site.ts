@@ -6,7 +6,7 @@ export const site = {
   founded: 1981,
   phoneFixed: '2384022460',
   phoneMobile: '6945 544593',
-  email: 'info@example.gr', // TODO: νέο email (εκκρεμεί)
+  email: 'konstantinidistentes@gmail.com',
   address: '1ο χλμ. Αριδαίας–Λουτρών',
   city: 'Αριδαία',
   region: 'Πέλλα',
